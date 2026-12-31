@@ -40,6 +40,7 @@ local v8, _, v9 = (function()
                     return result
                 end
 
+                warn("[SoloHub] module '" .. tostring(arg3) .. "' failed: " .. tostring(result))
                 error(result, 0)
             else
                 local v7 = error
@@ -90,10 +91,10 @@ v9("hub/main", function(callback)
 
     local v12 = {
         picked = callback("core/util").picked,
-        v_5 = getgenv()._SH_EspLib,
+        v_5 = getgenv()._SH_EspLib or { Table = {} },
     }
 
-    v12.Table = v12.v_5.Table
+    v12.Table = v12.v_5.Table or {}
     getgenv()._SH_PlayerESPColor = getgenv()._SH_PlayerESPColor or Color3.new(0, 1, 0)
 
     if getgenv()._SoloUnload then
@@ -27971,15 +27972,18 @@ end)
 
 v9("ui/compat", function(callback)
     local ui = callback("ui/solo")
+    if not ui then
+        error("ui/solo module failed to initialize — check executor environment and getgenv")
+    end
     local HttpService = game:GetService("HttpService")
     local Players = game:GetService("Players")
     local UserInputService = game:GetService("UserInputService")
     local TweenService = game:GetService("TweenService")
     local localPlayer = Players.LocalPlayer
-    local cfg = ui.Cfg
-    local theme = ui.theme
-    local fonts = ui.fonts
-    local new = ui.new
+    local cfg = ui.Cfg or {}
+    local theme = ui.theme or {}
+    local fonts = ui.fonts or {}
+    local new = ui.new or function() return {} end
 
     pcall(function()
         if isfolder and listfiles and readfile and writefile and makefolder and isfile and isfolder("ZeroHub") then
