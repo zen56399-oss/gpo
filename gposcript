@@ -30234,24 +30234,10 @@ v9("esp/slimetime", function()
         local instance = Instance.new(arg4)
         callback = callback or {}
 
-        local v2031, v2032 = (function(arg5)
-            for key, value in arg5 do
-                return key, value
-            end
-        end)(callback)
-
-        if v2031 ~= nil then
-            local v2033 = v2031
-
-            while true do
-                instance[v2033] = v2032
-                v2031, v2032 = callback(nil, v2031)
-                if v2031 == nil then
-                    break
-                end
-
-                v2033 = v2031
-            end
+        for key, value in pairs(callback) do
+            pcall(function()
+                instance[key] = value
+            end)
         end
 
         return instance
@@ -30265,7 +30251,7 @@ v9("esp/slimetime", function()
 
     __index.Holder = __index:CreateObjects("ScreenGui", {
         Name = "\n",
-        Parent = gethui(),
+        Parent = (typeof(gethui) == "function" and gethui() or game:GetService("CoreGui")),
         ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets,
         ZIndexBehavior = Enum.ZIndexBehavior.Global,
         ResetOnSpawn = false,
