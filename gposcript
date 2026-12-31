@@ -24440,15 +24440,13 @@ v9("ui/solo", function()
                             child.Parent = parent15
 
                             local function fn298()
-                                local v1647, v1648 = ipairs(parent15:GetChildren())
                                 local visible3 = false
-
-                                for _, value in v1647, v1648 do
-                                    if not visible3 then
-                                        visible3 = value:IsA("GuiObject") and value.Visible
+                                for _, value in ipairs(parent15:GetChildren()) do
+                                    if value:IsA("GuiObject") and value.Visible then
+                                        visible3 = true
+                                        break
                                     end
                                 end
-
                                 parent15.Visible = visible3
                             end
 
