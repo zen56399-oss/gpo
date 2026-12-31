@@ -42,7 +42,7 @@ local v8, _, v9 = (function()
                 end
 
                 warn("[SoloHub] module '" .. tostring(arg3) .. "' failed: " .. tostring(result))
-                error(result, 0)
+                return nil
             else
                 local v7 = error
                 local text = "unknown module: " .. tostring(arg3)
@@ -78,8 +78,8 @@ local function fn1(arg3, arg4)
 end
 
 local function fn2(callback)
-    callback("core/guard")
-    callback("esp/slimetime")
+    pcall(function() callback("core/guard") end)
+    pcall(function() callback("esp/slimetime") end)
     callback("hub/main")
 end
 
