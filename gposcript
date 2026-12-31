@@ -1,6 +1,7 @@
 -- Generated using Richard Bennett's deobfuscator [https://discord.gg/richard]
 
 local arg1, arg2 = ...
+arg2 = arg2 or 0
 
 local v8, _, v9 = (function()
     local v1 = {}
