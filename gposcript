@@ -7103,74 +7103,77 @@ v9("hub/main", function(callback)
         end,
     })
 
-    local v514 = window:AddCategory("Farm")
-    local levelFarm = v514:AddTab("Level Farm", "trending-up")
-    local haki = v514:AddTab("Haki", "flame")
-    local mobFarm = v514:AddTab("Mob Farm", "swords")
-    local fishing = v514:AddTab("Fishing", "fish")
-    local factory = v514:AddTab("Factory", "factory")
-    local selling = v514:AddTab("Selling", "coins")
-    local v515 = window:AddCategory("Bosses")
-    local bosses = v515:AddTab("Juzo Farm", "crown")
-    local bounty = v515:AddTab("Bounty Farm", "target")
-    local v516 = window:AddCategory("Battle Royale")
-    local brLoot = v516:AddTab("Loot", "package")
-    local brStorm = v516:AddTab("Storm", "cloud-lightning")
-    local brMatch = v516:AddTab("Match", "users")
-    local v517 = window:AddCategory("Combat")
-    local combat = v517:AddTab("Combat", "sword")
-    local survival = v517:AddTab("Survival", "heart-pulse")
-    local v518 = window:AddCategory("Player")
-    local movement = v518:AddTab("Movement", "move")
-    local abilities = v518:AddTab("Climb & Geppo", "mountain")
-    local character2 = v518:AddTab("Character", "person-standing")
-    local stats = v518:AddTab("Stats", "chart-bar")
-    local identity = v518:AddTab("Identity", "venetian-mask")
-    local v519 = window:AddCategory("Visuals")
-    local esp = v519:AddTab("Player ESP", "eye")
-    local worldESP = v519:AddTab("World ESP", "radar")
-    local espConfig = v519:AddTab("ESP Config", "sliders")
-    local camera = v519:AddTab("Camera", "camera")
-    local world = v519:AddTab("World", "globe")
-    local v520 = window:AddCategory("Navigation")
-    local teleports = v520:AddTab("Teleports", "map-pin")
-    local travel = v520:AddTab("Travel", "route")
-    local spots = v520:AddTab("Spots", "bookmark")
-    local attach = v520:AddTab("Attach", "link")
-    local v521 = window:AddCategory("Server")
+    pcall(function()
+        local v514 = window:AddCategory("Farm")
+        local levelFarm = v514:AddTab("Level Farm", "trending-up")
+        local haki = v514:AddTab("Haki", "flame")
+        local mobFarm = v514:AddTab("Mob Farm", "swords")
+        local fishing = v514:AddTab("Fishing", "fish")
+        local factory = v514:AddTab("Factory", "factory")
+        local selling = v514:AddTab("Selling", "coins")
+        local v515 = window:AddCategory("Bosses")
+        local bosses = v515:AddTab("Juzo Farm", "crown")
+        local bounty = v515:AddTab("Bounty Farm", "target")
+        local v516 = window:AddCategory("Battle Royale")
+        local brLoot = v516:AddTab("Loot", "package")
+        local brStorm = v516:AddTab("Storm", "cloud-lightning")
+        local brMatch = v516:AddTab("Match", "users")
+        local v517 = window:AddCategory("Combat")
+        local combat = v517:AddTab("Combat", "sword")
+        local survival = v517:AddTab("Survival", "heart-pulse")
+        local v518 = window:AddCategory("Player")
+        local movement = v518:AddTab("Movement", "move")
+        local abilities = v518:AddTab("Climb & Geppo", "mountain")
+        local character2 = v518:AddTab("Character", "person-standing")
+        local stats = v518:AddTab("Stats", "chart-bar")
+        local identity = v518:AddTab("Identity", "venetian-mask")
+        local v519 = window:AddCategory("Visuals")
+        local esp = v519:AddTab("Player ESP", "eye")
+        local worldESP = v519:AddTab("World ESP", "radar")
+        local espConfig = v519:AddTab("ESP Config", "sliders")
+        local camera = v519:AddTab("Camera", "camera")
+        local world = v519:AddTab("World", "globe")
+        local v520 = window:AddCategory("Navigation")
+        local teleports = v520:AddTab("Teleports", "map-pin")
+        local travel = v520:AddTab("Travel", "route")
+        local spots = v520:AddTab("Spots", "bookmark")
+        local attach = v520:AddTab("Attach", "link")
+        local v521 = window:AddCategory("Server")
 
-    v12.t_59 = {
-        LevelFarm = levelFarm,
-        Haki = haki,
-        MobFarm = mobFarm,
-        Fishing = fishing,
-        Factory = factory,
-        Selling = selling,
-        Bosses = bosses,
-        Bounty = bounty,
-        BRLoot = brLoot,
-        BRStorm = brStorm,
-        BRMatch = brMatch,
-        Combat = combat,
-        Survival = survival,
-        Movement = movement,
-        Abilities = abilities,
-        Character = character2,
-        Stats = stats,
-        Identity = identity,
-        ESP = esp,
-        WorldESP = worldESP,
-        ESPConfig = espConfig,
-        Camera = camera,
-        World = world,
-        Teleports = teleports,
-        Travel = travel,
-        Spots = spots,
-        Attach = attach,
-        Server = v521:AddTab("Server", "server"),
-        Safety = v521:AddTab("Safety", "shield-check"),
-        Logs = v521:AddTab("Chat & Logs", "message-square"),
-    }
+        v12.t_59 = {
+            LevelFarm = levelFarm,
+            Haki = haki,
+            MobFarm = mobFarm,
+            Fishing = fishing,
+            Factory = factory,
+            Selling = selling,
+            Bosses = bosses,
+            Bounty = bounty,
+            BRLoot = brLoot,
+            BRStorm = brStorm,
+            BRMatch = brMatch,
+            Combat = combat,
+            Survival = survival,
+            Movement = movement,
+            Abilities = abilities,
+            Character = character2,
+            Stats = stats,
+            Identity = identity,
+            ESP = esp,
+            WorldESP = worldESP,
+            ESPConfig = espConfig,
+            Camera = camera,
+            World = world,
+            Teleports = teleports,
+            Travel = travel,
+            Spots = spots,
+            Attach = attach,
+            Server = v521:AddTab("Server", "server"),
+            Safety = v521:AddTab("Safety", "shield-check"),
+            Logs = v521:AddTab("Chat & Logs", "message-square"),
+        }
+        print("[SoloHub] categories added")
+    end)
 
     local v522 = v12.v_6:CreateSettingsTab(window)
 
@@ -31333,21 +31336,10 @@ v9("esp/slimetime", function()
         end
 
         local conns = v2047.Conns
-
-        local v2048, v2049 = (function(arg4)
-            for key, value in arg4 do
-                return key, value
-            end
-        end)(conns)
-
-        if v2048 ~= nil then
-            while true do
-                v2049:Disconnect()
-                v2048, v2049 = conns(nil, v2048)
-                if v2048 == nil then
-                    break
-                end
-            end
+        for _, value in pairs(conns or {}) do
+            pcall(function()
+                value:Disconnect()
+            end)
         end
 
         clear(v2047.Conns)
